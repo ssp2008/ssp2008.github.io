@@ -43,14 +43,393 @@ async function unlock(pw){
   const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(IV)},key,b64d(DATA));
   return new TextDecoder().decode(buf);
 }
-const FINISH_CSS="/* 成品版：只保留观看与点亮心愿，隐藏全部编辑/导出入口 */\n#exportBtn,#exportBtn2,.export-note,#addPhotosBtn,#photoInput,.album-note,#restoreBuiltinBtn,\n.edit-chip,.add-tile,#tab-timeline .add-card,#wishForm,.wish-actions,.wish-written,\n#tab-messages .add-card,.voice-actions,#recordStatus,.lb-panel,.tl-del,.msg .del,\n.wish-empty-slot,.card .small .ph,.lb-small .ph{display:none !important}\nbody{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;\n  background:radial-gradient(720px 420px at 50% -80px,var(--rose-soft),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 360px)}\nmain{max-width:720px;padding:30px 18px 38px}\n@media (min-width:760px){main{padding:42px 24px 48px}}\nheader{margin:8px 2px 26px}\n.site-pill{padding:7px 15px;font-size:12px;letter-spacing:.3em;text-indent:.3em}\n.start-date{font-size:12.5px;letter-spacing:.16em;margin:18px 0 10px}\nh1{font-size:clamp(40px,10.5vw,54px);letter-spacing:.07em;line-height:1.25}\n.love-line{font-size:clamp(15px,4.2vw,17.5px);letter-spacing:.05em;line-height:1.9;margin-top:14px;max-width:500px}\n.days-line{font-size:16.5px;margin-top:20px}\n.days-line b{font-size:35px;vertical-align:-4px}\n.carousel{max-width:520px;margin-top:28px;border-radius:28px;box-shadow:0 26px 56px rgba(214,61,110,.24)}\n.carousel-label{left:24px;right:24px;bottom:40px}\n.carousel-label .t{font-size:24px;letter-spacing:.1em}\n.carousel-label .open{font-size:13px;padding:8px 15px}\n.counter-card{border-radius:26px;padding:26px 20px 22px;margin-top:28px;max-width:620px}\n.counter-card h2{font-size:18px;letter-spacing:.14em;margin-bottom:20px}\n.counter-grid{gap:9px}\n.counter-grid .cell{border-radius:18px;padding:15px 4px 12px}\n.counter-grid .n{font-size:clamp(24px,6.6vw,32px)}\n.counter-grid .u{font-size:12px;letter-spacing:.24em;text-indent:.24em;margin-top:5px}\n.next-mile{margin-top:22px;padding-top:20px}\n.next-mile .name{font-size:15px}\n.next-mile .when{font-size:12.5px}\n.next-mile .left{font-size:13.5px;margin-top:8px}\n.next-mile .left b{font-size:16px}\n.home-actions{margin-top:28px}\n.btn-primary,.btn-ghost{min-height:48px;font-size:15px}\n.btn-primary{padding:0 28px}\n.page-head{margin:10px 2px 24px}\n.page-head h2{font-size:clamp(26px,6.8vw,33px);letter-spacing:.07em;line-height:1.35}\n.page-head p{font-size:14px;line-height:1.9;margin-top:12px;max-width:520px}\n.album-actions{margin-bottom:16px}\n.album-count{font-size:13.5px}\n.album-count b{font-size:17px}\n.grid{gap:12px}\n@media (min-width:700px){.grid{gap:16px}}\n.card{border-radius:20px;box-shadow:0 12px 30px rgba(214,61,110,.14)}\n.card .small{font-size:clamp(11px,3.9cqw,13.5px);line-height:1.6;letter-spacing:.06em}\n.tl-item{padding:0 0 22px 52px}\n.tl-card{border-radius:20px;padding:18px 20px}\n.tl-date{font-size:12.5px;letter-spacing:.12em}\n.tl-title{font-size:18px;margin-top:6px;line-height:1.5}\n.tl-note{font-size:14.5px;line-height:1.85;margin-top:8px}\n.wish-progress{border-radius:22px;padding:19px 21px;margin-bottom:16px}\n.wish-progress .done-n{font-size:25px}\n.wish-progress .of{font-size:13px}\n.wish-list{gap:11px}\n.wish{border-radius:20px;padding:16px 18px;gap:14px}\n.wish .box{width:28px;height:28px;font-size:14px}\n.wish h3{font-size:16px;line-height:1.6;margin-bottom:5px}\n.wish p{font-size:13.5px;line-height:1.75}\n.wish .num{font-size:13px}\n.msg-list{gap:11px}\n.msg{border-radius:20px;padding:18px 20px}\n.msg p{font-size:16px;line-height:1.9}\n.msg time{font-size:12px}\n.msg-empty{font-size:15px;line-height:1.9;border-radius:20px;padding:30px 20px;font-family:var(--serif);letter-spacing:.04em}\n.voice{border-radius:26px;padding:26px 22px;margin-top:22px}\n.voice h3{font-size:20px}\n.voice .sub{font-size:14px;line-height:1.85}\n.lb-count{font-size:13px}\n.lb-btn{font-size:14px;min-height:42px}\n.lb-small{font-size:13.5px;line-height:1.6}\n.tabbar button{font-size:12px;min-height:60px;letter-spacing:.06em}\n.tabbar svg{width:22px;height:22px}\n";
-const FINISH_JS="(function(){\n  function setText(sel,text){var el=document.querySelector(sel);if(el)el.textContent=text;}\n  setText('#tab-album .page-head p','每一张，都是我们一起走过的时间。');\n  setText('#tab-timeline .page-head p','重要的日子，都在这里。');\n  setText('#tab-wishes .page-head p','慢慢来，一件一件和你一起完成。');\n  setText('#tab-messages .page-head p','想说的话，都留在这里。');\n  var empty=document.getElementById('msgEmpty');\n  if(empty)empty.textContent='有些话，慢慢说给彼此听。';\n  function tidyVoice(){\n    var voice=document.querySelector('.voice');if(!voice)return;\n    var has=voice.querySelector('.media-preview.show');\n    if(has){var sub=voice.querySelector('.sub');if(sub)sub.textContent='点开就能听。';voice.style.display='';}\n    else voice.style.display='none';\n  }\n  tidyVoice();setTimeout(tidyVoice,900);\n})();\n";
+const FINISH_CSS="/* 成品版：只保留观看与点亮心愿，隐藏全部编辑/导出入口 */
+#exportBtn,#exportBtn2,.export-note,#addPhotosBtn,#photoInput,.album-note,#restoreBuiltinBtn,
+.edit-chip,.add-tile,#tab-timeline .add-card,#wishForm,.wish-actions,.wish-written,
+#tab-messages .add-card,.voice-actions,#recordStatus,.lb-panel,.tl-del,.msg .del,
+.wish-empty-slot,.card .small .ph,.lb-small .ph{display:none !important}
+body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background:radial-gradient(720px 420px at 50% -80px,var(--rose-soft),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 360px)}
+main{max-width:720px;padding:30px 18px 38px}
+@media (min-width:760px){main{padding:42px 24px 48px}}
+header{margin:8px 2px 26px}
+.site-pill{padding:7px 15px;font-size:12px;letter-spacing:.3em;text-indent:.3em}
+.start-date{font-size:12.5px;letter-spacing:.16em;margin:18px 0 10px}
+h1{font-size:clamp(40px,10.5vw,54px);letter-spacing:.07em;line-height:1.25}
+.love-line{font-size:clamp(15px,4.2vw,17.5px);letter-spacing:.05em;line-height:1.9;margin-top:14px;max-width:500px}
+.days-line{font-size:16.5px;margin-top:20px}
+.days-line b{font-size:35px;vertical-align:-4px}
+.carousel{max-width:520px;margin-top:28px;border-radius:28px;box-shadow:0 26px 56px rgba(214,61,110,.24)}
+.carousel-label{left:24px;right:24px;bottom:40px}
+.carousel-label .t{font-size:24px;letter-spacing:.1em}
+.carousel-label .open{font-size:13px;padding:8px 15px}
+.counter-card{border-radius:26px;padding:26px 20px 22px;margin-top:28px;max-width:620px}
+.counter-card h2{font-size:18px;letter-spacing:.14em;margin-bottom:20px}
+.counter-grid{gap:9px}
+.counter-grid .cell{border-radius:18px;padding:15px 4px 12px}
+.counter-grid .n{font-size:clamp(24px,6.6vw,32px)}
+.counter-grid .u{font-size:12px;letter-spacing:.24em;text-indent:.24em;margin-top:5px}
+.next-mile{margin-top:22px;padding-top:20px}
+.next-mile .name{font-size:15px}
+.next-mile .when{font-size:12.5px}
+.next-mile .left{font-size:13.5px;margin-top:8px}
+.next-mile .left b{font-size:16px}
+.home-actions{margin-top:28px}
+.btn-primary,.btn-ghost{min-height:48px;font-size:15px}
+.btn-primary{padding:0 28px}
+.page-head{margin:10px 2px 24px}
+.page-head h2{font-size:clamp(26px,6.8vw,33px);letter-spacing:.07em;line-height:1.35}
+.page-head p{font-size:14px;line-height:1.9;margin-top:12px;max-width:520px}
+.album-actions{margin-bottom:16px}
+.album-count{font-size:13.5px}
+.album-count b{font-size:17px}
+.grid{gap:12px}
+@media (min-width:700px){.grid{gap:16px}}
+.card{border-radius:20px;box-shadow:0 12px 30px rgba(214,61,110,.14)}
+.card .small{font-size:clamp(11px,3.9cqw,13.5px);line-height:1.6;letter-spacing:.06em}
+.tl-item{padding:0 0 22px 52px}
+.tl-card{border-radius:20px;padding:18px 20px}
+.tl-date{font-size:12.5px;letter-spacing:.12em}
+.tl-title{font-size:18px;margin-top:6px;line-height:1.5}
+.tl-note{font-size:14.5px;line-height:1.85;margin-top:8px}
+.wish-progress{border-radius:22px;padding:19px 21px;margin-bottom:16px}
+.wish-progress .done-n{font-size:25px}
+.wish-progress .of{font-size:13px}
+.wish-list{gap:11px}
+.wish{border-radius:20px;padding:16px 18px;gap:14px}
+.wish .box{width:28px;height:28px;font-size:14px}
+.wish h3{font-size:16px;line-height:1.6;margin-bottom:5px}
+.wish p{font-size:13.5px;line-height:1.75}
+.wish .num{font-size:13px}
+.msg-list{gap:11px}
+.msg{border-radius:20px;padding:18px 20px}
+.msg p{font-size:16px;line-height:1.9}
+.msg time{font-size:12px}
+.msg-empty{font-size:15px;line-height:1.9;border-radius:20px;padding:30px 20px;font-family:var(--serif);letter-spacing:.04em}
+.voice{border-radius:26px;padding:26px 22px;margin-top:22px}
+.voice h3{font-size:20px}
+.voice .sub{font-size:14px;line-height:1.85}
+.lb-count{font-size:13px}
+.lb-btn{font-size:14px;min-height:42px}
+.lb-small{font-size:13.5px;line-height:1.6}
+.tabbar button{font-size:12px;min-height:60px;letter-spacing:.06em}
+.tabbar svg{width:22px;height:22px}
+
+/* 云端同步版：右下角小编辑入口，编辑模式才显示全部编辑控件 */
+#loveEditBtn{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:90;
+  min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(231,84,128,.92);color:#fff;
+  font-size:14px;font-weight:700;letter-spacing:.06em;box-shadow:0 10px 26px rgba(214,61,110,.38);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#loveEditBtn:active{transform:scale(.97)}
+#loveSyncStatus{position:fixed;right:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:90;
+  padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:#9a7280;font-size:12px;
+  letter-spacing:.05em;box-shadow:0 6px 18px rgba(214,61,110,.16);pointer-events:none;
+  opacity:0;transition:opacity .35s}
+#loveSyncStatus.show{opacity:1}
+body.editing #addPhotosBtn{display:inline-block !important}
+body.editing .album-note{display:block !important}
+body.editing .edit-chip{display:block !important}
+body.editing .add-tile{display:flex !important}
+body.editing #tab-timeline .add-card,
+body.editing #tab-messages .add-card,
+body.editing #wishForm{display:block !important}
+body.editing .wish-actions{display:flex !important}
+body.editing .wish-written{display:block !important}
+body.editing .voice-actions{display:flex !important}
+body.editing #recordStatus{display:block !important}
+body.editing .lb-panel{display:block !important}
+body.editing .tl-del{display:inline-block !important}
+body.editing .msg .del{display:inline-block !important}
+body.editing .wish-empty-slot{display:block !important}
+body.editing .card .small .ph,
+body.editing .lb-small .ph{display:inline !important}
+body.editing #exportBtn,body.editing #exportBtn2{display:inline-block !important}
+body.editing .export-note{display:block !important}
+";
+const FINISH_JS="(function(){
+  function setText(sel,text){var el=document.querySelector(sel);if(el)el.textContent=text;}
+  setText('#tab-album .page-head p','每一张，都是我们一起走过的时间。');
+  setText('#tab-timeline .page-head p','重要的日子，都在这里。');
+  setText('#tab-wishes .page-head p','慢慢来，一件一件和你一起完成。');
+  setText('#tab-messages .page-head p','想说的话，都留在这里。');
+  var empty=document.getElementById('msgEmpty');
+  if(empty)empty.textContent='有些话，慢慢说给彼此听。';
+  var note=document.querySelector('.album-note');
+  if(note)note.textContent='新加的照片会自动同步到云端，你们两个打开都能看到。点任意一张填时间、地点、事件。';
+  function tidyVoice(){
+    var voice=document.querySelector('.voice');if(!voice)return;
+    var has=voice.querySelector('.media-preview.show');
+    if(has){var sub=voice.querySelector('.sub');if(sub)sub.textContent='点开就能听。';voice.style.display='';}
+    else voice.style.display='none';
+  }
+  tidyVoice();setTimeout(tidyVoice,900);
+
+  /* ---------- 云端同步 ---------- */
+  var API='https://love-sync-ssp2008.pages.dev';
+  var KEY='lian-ai-kong-jian-v1';
+  var VER_KEY='love-sync-version';
+  var UP_KEY='love-sync-uploaded';
+  var HASH_KEY='love-sync-hash';
+  var token='';
+  try{token=sessionStorage.getItem('love-sync-token')||'';}catch(e){}
+  if(!token||API.indexOf('__')===0)return;
+
+  var statusEl=document.createElement('div');
+  statusEl.id='loveSyncStatus';statusEl.textContent='';
+  document.body.appendChild(statusEl);
+  var statusTimer=null;
+  function setStatus(text,sticky){
+    statusEl.textContent=text;statusEl.classList.add('show');
+    clearTimeout(statusTimer);
+    if(!sticky)statusTimer=setTimeout(function(){statusEl.classList.remove('show');},2600);
+  }
+
+  var editBtn=document.createElement('button');
+  editBtn.type='button';editBtn.id='loveEditBtn';editBtn.textContent='✎ 编辑';
+  editBtn.setAttribute('aria-label','进入编辑模式');
+  document.body.appendChild(editBtn);
+
+  var cloudVersion=parseInt(localStorage.getItem(VER_KEY)||'0',10)||0;
+  var applying=false,pushing=false,dirty=false,pushTimer=null,pendingRemote=null,ready=false;
+
+  function headers(extra){
+    var h={'Authorization':'Bearer '+token};
+    if(extra)for(var k in extra)h[k]=extra[k];
+    return h;
+  }
+  function localState(){
+    try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}
+  }
+  function sanitize(s){
+    if(!s)return null;
+    return {
+      albumItems:(s.albumItems||[]).map(function(it){
+        return {id:it.id,kind:it.kind,builtinIndex:it.builtinIndex,alt:it.alt,
+          time:it.time||'',place:it.place||'',event:it.event||''};
+      }),
+      wishItems:s.wishItems||[],
+      wishSeedVersion:2,
+      timeline:s.timeline||[],
+      messages:s.messages||[]
+    };
+  }
+  function meaningful(s){
+    if(!s)return false;
+    if((s.messages||[]).length)return true;
+    if((s.timeline||[]).length>1)return true;
+    var w=s.wishItems||[];
+    if(w.length&&w.length!==99)return true;
+    if(w.some(function(x){return x.done||x.custom;}))return true;
+    var a=s.albumItems||[];
+    if(a.length!==9)return true;
+    return a.some(function(it,i){
+      return it.kind!=='builtin'||it.builtinIndex!==i||it.time||it.place||it.event;
+    });
+  }
+  /* IndexedDB 照片本体 */
+  function idb(mode,run){
+    return new Promise(function(resolve){
+      if(!window.indexedDB){resolve(null);return;}
+      var req;
+      try{req=indexedDB.open('lian-ai-kong-jian-photos',1);}catch(e){resolve(null);return;}
+      req.onupgradeneeded=function(){req.result.createObjectStore('photos');};
+      req.onsuccess=function(){
+        var db=req.result;
+        try{
+          var tx=db.transaction('photos',mode);
+          var r=run(tx.objectStore('photos'));
+          tx.oncomplete=function(){resolve(r?r.result:true);};
+          tx.onerror=function(){resolve(null);};
+        }catch(e){resolve(null);}
+      };
+      req.onerror=function(){resolve(null);};
+    });
+  }
+  function idbGet(id){return idb('readonly',function(st){return st.get(id);});}
+  function idbPut(id,blob){return idb('readwrite',function(st){return st.put(blob,id);});}
+
+  function localHash(){
+    var s=JSON.stringify(sanitize(localState())||{});
+    var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;
+    return String(h);
+  }
+  function uploadedSet(){
+    try{return JSON.parse(localStorage.getItem(UP_KEY)||'{}');}catch(e){return {};}
+  }
+  function markUploaded(id){
+    var u=uploadedSet();u[id]=1;
+    try{localStorage.setItem(UP_KEY,JSON.stringify(u));}catch(e){}
+  }
+  function uploadPhotos(data){
+    var up=uploadedSet();
+    var jobs=(data.albumItems||[]).filter(function(it){
+      return it.kind==='custom'&&!up[it.id];
+    }).map(function(it){
+      return idbGet(it.id).then(function(blob){
+        if(!blob){
+          var s=localState();
+          var item=s&&(s.albumItems||[]).filter(function(x){return x.id===it.id;})[0];
+          if(item&&item.src&&item.src.indexOf('data:')===0){
+            return fetch(item.src).then(function(r){return r.blob();});
+          }
+          return null;
+        }
+        return blob;
+      }).then(function(blob){
+        if(!blob)return;
+        if(blob.size>1500*1024)return; /* 太大的不传云端，避免爆免费额度 */
+        var type=/^image\/(jpeg|png|webp|gif)$/.test(blob.type)?blob.type:'image/jpeg';
+        return fetch(API+'/api/photo?id='+encodeURIComponent(it.id),{
+          method:'POST',headers:headers({'Content-Type':type}),body:blob
+        }).then(function(r){if(r.ok)markUploaded(it.id);});
+      }).catch(function(){});
+    });
+    return Promise.all(jobs);
+  }
+  function downloadPhotos(data){
+    var jobs=(data.albumItems||[]).filter(function(it){return it.kind==='custom';})
+      .map(function(it){
+        return idbGet(it.id).then(function(existing){
+          if(existing)return;
+          return fetch(API+'/api/photo?id='+encodeURIComponent(it.id),{headers:headers()})
+            .then(function(r){return r.ok?r.blob():null;})
+            .then(function(blob){if(blob)return idbPut(it.id,blob);});
+        }).catch(function(){});
+      });
+    return Promise.all(jobs);
+  }
+  function applyRemote(remote){
+    applying=true;
+    var d=remote.data;
+    return downloadPhotos(d).then(function(){
+      var payload={
+        _at:Date.now(),
+        albumItems:d.albumItems,
+        wishes:(d.wishItems||[]).map(function(w){return !!w.done;}),
+        wishItems:d.wishItems,wishSeedVersion:2,
+        timeline:d.timeline,messages:d.messages
+      };
+      try{
+        localStorage.setItem(KEY,JSON.stringify(payload));
+        localStorage.setItem(VER_KEY,String(remote.version));
+        localStorage.setItem(HASH_KEY,localHash());
+      }catch(e){}
+      cloudVersion=remote.version;
+      setStatus('☁ 已同步最新内容');
+      setTimeout(function(){location.reload();},350);
+    });
+  }
+  function fetchRemote(){
+    return fetch(API+'/api/state',{headers:headers(),cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .catch(function(){return null;});
+  }
+  function push(){
+    if(pushing||applying)return Promise.resolve();
+    var data=sanitize(localState());
+    if(!data)return Promise.resolve();
+    pushing=true;dirty=false;setStatus('☁ 同步中…',true);
+    return uploadPhotos(data).then(function(){
+      return fetch(API+'/api/state',{
+        method:'PUT',headers:headers({'Content-Type':'application/json'}),
+        body:JSON.stringify({baseVersion:cloudVersion,data:data}),keepalive:true
+      });
+    }).then(function(r){
+      if(r.status===409){
+        return fetchRemote().then(function(remote){
+          if(remote&&remote.data&&remote.version>cloudVersion){
+            setStatus('☁ 对方刚更新过，正在同步…',true);
+            return applyRemote(remote);
+          }
+        });
+      }
+      if(!r.ok)throw new Error('push');
+      return r.json().then(function(j){
+        cloudVersion=j.version;
+        try{
+          localStorage.setItem(VER_KEY,String(j.version));
+          localStorage.setItem(HASH_KEY,localHash());
+        }catch(e){}
+        setStatus('☁ 已同步');
+      });
+    }).catch(function(){
+      dirty=true;setStatus('☁ 没同步上，联网后自动重试');
+    }).then(function(){
+      pushing=false;
+      if(dirty)schedulePush(6000);
+    });
+  }
+  function schedulePush(delay){
+    if(!ready)return;
+    dirty=true;
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(push,delay||900);
+  }
+  /* 本地一保存就推云端 */
+  var origSet=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){
+    origSet.call(this,k,v);
+    if(this===localStorage&&k===KEY&&!applying)schedulePush();
+  };
+  function poll(){
+    if(pushing||applying||document.hidden)return;
+    fetchRemote().then(function(remote){
+      if(!remote||!remote.data||remote.version<=cloudVersion)return;
+      if(document.body.classList.contains('editing')||dirty){
+        pendingRemote=remote;
+        setStatus('☁ 对方更新了，点「完成」后同步');
+        return;
+      }
+      applyRemote(remote);
+    });
+  }
+  editBtn.addEventListener('click',function(){
+    var editing=document.body.classList.toggle('editing');
+    editBtn.textContent=editing?'✓ 完成':'✎ 编辑';
+    editBtn.setAttribute('aria-label',editing?'完成编辑':'进入编辑模式');
+    if(editing)setStatus('编辑模式：改完自动同步');
+    else{
+      if(dirty)push();
+      if(pendingRemote&&pendingRemote.version>cloudVersion){
+        var r=pendingRemote;pendingRemote=null;applyRemote(r);
+      }else poll();
+    }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)poll();
+  });
+  window.addEventListener('pagehide',function(){if(dirty&&!pushing)push();});
+
+  /* 首次打开：云端有就拉云端；云端空且本机有真实内容就用本机播种 */
+  fetchRemote().then(function(remote){
+    ready=true;
+    if(!remote){setStatus('☁ 云端暂时连不上，先看本机版');return;}
+    if(remote.data&&remote.version>cloudVersion){
+      /* 云端更新时以云端为准，避免旧 localStorage 覆盖对方的修改 */
+      applyRemote(remote);return;
+    }
+    if(remote.data){
+      cloudVersion=remote.version;
+      if(localHash()!==localStorage.getItem(HASH_KEY))push();
+      else setStatus('☁ 已是最新');
+    }
+    else if(meaningful(localState())){cloudVersion=0;push();}
+    else setStatus('☁ 云端同步已开启');
+    setInterval(poll,15000);
+  });
+})();
+";
 function finishPolish(html){return html.replace('</head>','<style>'+FINISH_CSS+'</style></head>').replace('</body>','<script>'+FINISH_JS+'</'+'script></body>');}
 const f=document.getElementById('f'),pwEl=document.getElementById('pw'),btn=document.getElementById('btn'),err=document.getElementById('err');
 async function attempt(pw,remember){
   btn.disabled=true;btn.textContent='正在打开…';err.textContent='';
   try{
-    const html=finishPolish(await unlock(pw));
+    const plain=await unlock(pw);
+    try{
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(plain));
+      sessionStorage.setItem('love-sync-token',[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join(''));
+    }catch(e){}
+    const html=finishPolish(plain);
     if(remember)localStorage.setItem('love-space-pw',pw);
     document.open();document.write(html);document.close();
   }catch(e){
