@@ -9,10 +9,10 @@
 <title>私人空间</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(160deg,#fff5f7,#ffe3ec);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#4a2b36;padding:20px}
-.card{width:min(360px,100%);background:rgba(255,255,255,.92);border:1px solid #f6dbe2;border-radius:24px;padding:34px 26px 28px;box-shadow:0 16px 40px rgba(214,61,110,.14);text-align:center}
+.card{width:min(360px,100%);background:rgba(255,255,255,.94);border:1px solid #f6dbe2;border-radius:28px;padding:38px 28px 30px;box-shadow:0 16px 40px rgba(214,61,110,.14);text-align:center}
 .heart{font-size:34px;color:#e75480;line-height:1}
-h1{font-size:21px;margin:14px 0 6px;font-weight:600}
-p{margin:0 0 22px;color:#9a7280;font-size:14px}
+h1{font-size:22px;letter-spacing:.08em;margin:16px 0 8px;font-weight:600}
+p{margin:0 0 24px;color:#9a7280;font-size:13.5px;letter-spacing:.04em}
 input[type=password]{width:100%;padding:13px 15px;font-size:16px;border:1.5px solid #f0c9d6;border-radius:14px;outline:none;background:#fffafb;color:#4a2b36;text-align:center;letter-spacing:2px}
 input[type=password]:focus{border-color:#e75480}
 button{width:100%;margin-top:14px;padding:13px;font-size:16px;border:0;border-radius:14px;background:#e75480;color:#fff;cursor:pointer}
@@ -25,7 +25,7 @@ label{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:
 <div class="card">
 <div class="heart">♥</div>
 <h1>私人空间</h1>
-<p>请输入密码进入</p>
+<p>输入密码，打开我们的空间</p>
 <form id="f">
 <input id="pw" type="password" autocomplete="current-password" placeholder="密码" autofocus>
 <button id="btn" type="submit">进入</button>
@@ -43,11 +43,14 @@ async function unlock(pw){
   const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(IV)},key,b64d(DATA));
   return new TextDecoder().decode(buf);
 }
+const FINISH_CSS="/* 成品版：只保留观看与点亮心愿，隐藏全部编辑/导出入口 */\n#exportBtn,#exportBtn2,.export-note,#addPhotosBtn,#photoInput,.album-note,#restoreBuiltinBtn,\n.edit-chip,.add-tile,#tab-timeline .add-card,#wishForm,.wish-actions,.wish-written,\n#tab-messages .add-card,.voice-actions,#recordStatus,.lb-panel,.tl-del,.msg .del,\n.wish-empty-slot,.card .small .ph,.lb-small .ph{display:none !important}\nbody{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;\n  background:radial-gradient(720px 420px at 50% -80px,var(--rose-soft),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 360px)}\nmain{max-width:720px;padding:30px 18px 38px}\n@media (min-width:760px){main{padding:42px 24px 48px}}\nheader{margin:8px 2px 26px}\n.site-pill{padding:7px 15px;font-size:12px;letter-spacing:.3em;text-indent:.3em}\n.start-date{font-size:12.5px;letter-spacing:.16em;margin:18px 0 10px}\nh1{font-size:clamp(40px,10.5vw,54px);letter-spacing:.07em;line-height:1.25}\n.love-line{font-size:clamp(15px,4.2vw,17.5px);letter-spacing:.05em;line-height:1.9;margin-top:14px;max-width:500px}\n.days-line{font-size:16.5px;margin-top:20px}\n.days-line b{font-size:35px;vertical-align:-4px}\n.carousel{max-width:520px;margin-top:28px;border-radius:28px;box-shadow:0 26px 56px rgba(214,61,110,.24)}\n.carousel-label{left:24px;right:24px;bottom:40px}\n.carousel-label .t{font-size:24px;letter-spacing:.1em}\n.carousel-label .open{font-size:13px;padding:8px 15px}\n.counter-card{border-radius:26px;padding:26px 20px 22px;margin-top:28px;max-width:620px}\n.counter-card h2{font-size:18px;letter-spacing:.14em;margin-bottom:20px}\n.counter-grid{gap:9px}\n.counter-grid .cell{border-radius:18px;padding:15px 4px 12px}\n.counter-grid .n{font-size:clamp(24px,6.6vw,32px)}\n.counter-grid .u{font-size:12px;letter-spacing:.24em;text-indent:.24em;margin-top:5px}\n.next-mile{margin-top:22px;padding-top:20px}\n.next-mile .name{font-size:15px}\n.next-mile .when{font-size:12.5px}\n.next-mile .left{font-size:13.5px;margin-top:8px}\n.next-mile .left b{font-size:16px}\n.home-actions{margin-top:28px}\n.btn-primary,.btn-ghost{min-height:48px;font-size:15px}\n.btn-primary{padding:0 28px}\n.page-head{margin:10px 2px 24px}\n.page-head h2{font-size:clamp(26px,6.8vw,33px);letter-spacing:.07em;line-height:1.35}\n.page-head p{font-size:14px;line-height:1.9;margin-top:12px;max-width:520px}\n.album-actions{margin-bottom:16px}\n.album-count{font-size:13.5px}\n.album-count b{font-size:17px}\n.grid{gap:12px}\n@media (min-width:700px){.grid{gap:16px}}\n.card{border-radius:20px;box-shadow:0 12px 30px rgba(214,61,110,.14)}\n.card .small{font-size:clamp(11px,3.9cqw,13.5px);line-height:1.6;letter-spacing:.06em}\n.tl-item{padding:0 0 22px 52px}\n.tl-card{border-radius:20px;padding:18px 20px}\n.tl-date{font-size:12.5px;letter-spacing:.12em}\n.tl-title{font-size:18px;margin-top:6px;line-height:1.5}\n.tl-note{font-size:14.5px;line-height:1.85;margin-top:8px}\n.wish-progress{border-radius:22px;padding:19px 21px;margin-bottom:16px}\n.wish-progress .done-n{font-size:25px}\n.wish-progress .of{font-size:13px}\n.wish-list{gap:11px}\n.wish{border-radius:20px;padding:16px 18px;gap:14px}\n.wish .box{width:28px;height:28px;font-size:14px}\n.wish h3{font-size:16px;line-height:1.6;margin-bottom:5px}\n.wish p{font-size:13.5px;line-height:1.75}\n.wish .num{font-size:13px}\n.msg-list{gap:11px}\n.msg{border-radius:20px;padding:18px 20px}\n.msg p{font-size:16px;line-height:1.9}\n.msg time{font-size:12px}\n.msg-empty{font-size:15px;line-height:1.9;border-radius:20px;padding:30px 20px;font-family:var(--serif);letter-spacing:.04em}\n.voice{border-radius:26px;padding:26px 22px;margin-top:22px}\n.voice h3{font-size:20px}\n.voice .sub{font-size:14px;line-height:1.85}\n.lb-count{font-size:13px}\n.lb-btn{font-size:14px;min-height:42px}\n.lb-small{font-size:13.5px;line-height:1.6}\n.tabbar button{font-size:12px;min-height:60px;letter-spacing:.06em}\n.tabbar svg{width:22px;height:22px}\n";
+const FINISH_JS="(function(){\n  function setText(sel,text){var el=document.querySelector(sel);if(el)el.textContent=text;}\n  setText('#tab-album .page-head p','每一张，都是我们一起走过的时间。');\n  setText('#tab-timeline .page-head p','重要的日子，都在这里。');\n  setText('#tab-wishes .page-head p','慢慢来，一件一件和你一起完成。');\n  setText('#tab-messages .page-head p','想说的话，都留在这里。');\n  var empty=document.getElementById('msgEmpty');\n  if(empty)empty.textContent='有些话，慢慢说给彼此听。';\n  function tidyVoice(){\n    var voice=document.querySelector('.voice');if(!voice)return;\n    var has=voice.querySelector('.media-preview.show');\n    if(has){var sub=voice.querySelector('.sub');if(sub)sub.textContent='点开就能听。';voice.style.display='';}\n    else voice.style.display='none';\n  }\n  tidyVoice();setTimeout(tidyVoice,900);\n})();\n";
+function finishPolish(html){return html.replace('</head>','<style>'+FINISH_CSS+'</style></head>').replace('</body>','<script>'+FINISH_JS+'</'+'script></body>');}
 const f=document.getElementById('f'),pwEl=document.getElementById('pw'),btn=document.getElementById('btn'),err=document.getElementById('err');
 async function attempt(pw,remember){
   btn.disabled=true;btn.textContent='正在打开…';err.textContent='';
   try{
-    const html=await unlock(pw);
+    const html=finishPolish(await unlock(pw));
     if(remember)localStorage.setItem('love-space-pw',pw);
     document.open();document.write(html);document.close();
   }catch(e){
